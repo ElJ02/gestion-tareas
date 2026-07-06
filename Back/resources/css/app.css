@@ -1,0 +1,357 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Tokens visuales del tema: colores, tipografia y superficies usadas por toda
+   la SPA para que el sistema mantenga una identidad consistente. */
+:root {
+    --bs-primary: #1d4ed8;
+    --bs-primary-rgb: 29, 78, 216;
+    --bs-success: #0f766e;
+    --bs-success-rgb: 15, 118, 110;
+    --bs-warning: #d97706;
+    --bs-warning-rgb: 217, 119, 6;
+    --bs-danger: #dc2626;
+    --bs-danger-rgb: 220, 38, 38;
+    --bs-body-font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    --app-ink: #0f172a;
+    --app-muted: #5b6470;
+    --app-accent: #1d4ed8;
+    --app-accent-rgb: 29, 78, 216;
+    --app-surface: rgba(255, 255, 255, 0.78);
+    --app-surface-strong: rgba(255, 255, 255, 0.92);
+    --app-border: rgba(15, 23, 42, 0.12);
+    --app-shadow: 0 18px 60px rgba(15, 23, 42, 0.12);
+    --app-warm: #f59e0b;
+}
+
+html,
+body,
+#app {
+    min-height: 100%;
+}
+
+/* Base global de la pagina: fondo degradado, tipografia y comportamiento de
+   enlaces. */
+body {
+    margin: 0;
+    color: var(--app-ink);
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(29, 78, 216, 0.18), transparent 34%),
+        radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 24%),
+        linear-gradient(180deg, #f8f3eb 0%, #eef4ff 48%, #f8fafc 100%);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Estructura general del shell cuando la SPA esta autenticada. */
+.app-shell {
+    min-height: 100vh;
+}
+
+/* Navegacion superior con efecto glass y el brand del sistema. */
+.app-navbar {
+    background: rgba(15, 23, 42, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.24);
+    backdrop-filter: blur(18px);
+}
+
+/* Marca visual, enlaces y copy de la barra de navegacion. */
+.app-brand-mark {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.95rem;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.app-brand-copy small {
+    color: rgba(255, 255, 255, 0.68);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+}
+
+.app-nav-link {
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.82) !important;
+    padding-inline: 0.9rem !important;
+}
+
+.app-nav-link:hover,
+.app-nav-link.active {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Contenedores de pagina y encabezados reutilizables en todas las pantallas. */
+.workspace-main {
+    position: relative;
+}
+
+.page-shell {
+    padding: 1.25rem;
+    border: 1px solid var(--app-border);
+    background: var(--app-surface);
+    backdrop-filter: blur(18px);
+    border-radius: 1.5rem;
+    box-shadow: var(--app-shadow);
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.page-eyebrow {
+    margin: 0 0 0.25rem;
+    color: var(--app-muted);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+}
+
+.page-title {
+    margin: 0;
+    font-size: clamp(1.6rem, 2vw, 2.45rem);
+    font-weight: 800;
+}
+
+.page-subtitle {
+    margin: 0;
+    max-width: 65ch;
+    color: #516175;
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Hero del dashboard y bloques de contenido con mas peso visual. */
+.hero-card {
+    position: relative;
+    overflow: hidden;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(29, 78, 216, 0.92) 55%, rgba(245, 158, 11, 0.88));
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+}
+
+.hero-card::after {
+    content: '';
+    position: absolute;
+    inset: auto -10% -25% auto;
+    width: 18rem;
+    height: 18rem;
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-title {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 800;
+}
+
+.hero-copy {
+    max-width: 62ch;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+/* Superficies reutilizables para cards, paneles y formularios. */
+.glass-card,
+.stat-card,
+.task-card,
+.form-panel {
+    border: 1px solid var(--app-border);
+    background: var(--app-surface-strong);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.1);
+}
+
+.glass-card {
+    border-radius: 1.25rem;
+}
+
+.stat-card {
+    height: 100%;
+    padding: 1.1rem;
+    border-radius: 1.2rem;
+}
+
+.stat-value {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.stat-accent {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    opacity: 0.16;
+}
+
+.stat-accent-primary {
+    background: var(--app-accent);
+}
+
+.stat-accent-success {
+    background: #059669;
+}
+
+.stat-accent-warning {
+    background: #d97706;
+}
+
+.task-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 52px rgba(15, 23, 42, 0.15);
+}
+
+.task-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.task-snippet {
+    min-height: 3rem;
+    color: #516175;
+}
+
+.person-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.6rem 0.3rem 0.35rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    color: var(--app-ink);
+}
+
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0.7rem 0.5rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+}
+
+.user-chip small {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.avatar-badge {
+    width: 2.1rem;
+    height: 2.1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #1d4ed8, #0f766e);
+}
+
+/* Estados de carga y vacio que se reutilizan en varias pantallas. */
+.loading-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+}
+
+.loading-card {
+    min-width: min(100%, 22rem);
+    padding: 1.5rem;
+}
+
+.empty-state {
+    padding: 2rem 1rem;
+    text-align: center;
+    border-radius: 1.25rem;
+    border: 1px dashed var(--app-border);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.form-panel {
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+}
+
+/* Layout especifico del login, con hero a la izquierda y panel a la derecha. */
+.login-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+}
+
+.login-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 3rem;
+    color: #fff;
+    background: linear-gradient(140deg, #0f172a, #1d4ed8 58%, #f59e0b);
+}
+
+.login-hero::after {
+    content: '';
+    position: absolute;
+    inset: auto -12% -16% auto;
+    width: 20rem;
+    height: 20rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.login-panel {
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.9), rgba(245, 247, 250, 0.96) 42%),
+        linear-gradient(180deg, #f8fafc 0%, #eef4ff 100%);
+}
+
+.login-card {
+    width: min(100%, 28rem);
+}
+
+.workspace-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+/* Ajustes responsive para que el login y el shell se adapten a pantallas
+   chicas sin perder jerarquia visual. */
+@media (max-width: 991.98px) {
+    .login-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .login-hero {
+        padding: 2rem;
+    }
+}
